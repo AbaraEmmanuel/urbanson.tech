@@ -1,449 +1,126 @@
-<!-- /index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Emmanuel Abara, showcasing projects, skills, and ALX Software Engineering journey." />
-  <title>Emmanuel Abara | Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.6/lottie.min.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emmanuel Abara, software engineer and designer. Switch on X-ray to see how it is built.">
+  <title>Emmanuel Abara | See underneath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <nav>
+    <a class="logo" href="#top">EA</a>
+    <a href="#lab">Lab</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+    <button id="xray" type="button" aria-pressed="false">X-ray: off</button>
+  </nav>
 
-  <!-- https://i.imgur.com/4GSy1cw.jpeg -->
-<header id="hero">
-  <div class="hero-content">
-    <img src="pic.jpg" alt="Emmanuel Abara" class="profile-pic" />
-    <div class="hero-text">
-      <h1 class="name">Emmanuel Abara</h1>
-      <p class="tagline">Software Engineer | Open to Work</p>
-      <p class="short-intro">
-        Passionate about building innovative software solutions. Combining <strong>teamwork</strong>, <strong>communication</strong>, and <strong>problem-solving</strong> with technical expertise to deliver exceptional results.
+  <header id="top">
+    <div class="layer surface">
+      <p class="kicker">Emmanuel Abara</p>
+      <h1>I design<br>the skin.<br>I build<br>the bones.</h1>
+      <p class="sub">Software engineer and graphic designer.</p>
+    </div>
+    <div class="layer blueprint" aria-hidden="true">
+      <p class="kicker">&lt;p class="kicker"&gt;</p>
+      <h1>I design<br>the skin.<br>I build<br>the bones.</h1>
+      <p class="sub">stack: JavaScript · React · Node.js · Go · Python</p>
+      <pre id="readout"></pre>
+    </div>
+    <p class="hint">Move or drag to look underneath</p>
+  </header>
+
+  <main>
+    <section id="about" data-note="section#about · max-width 1100px · one idea per paragraph">
+      <h2>Two jobs, one head</h2>
+      <p class="lead">I like the part where something looks right and the part where it keeps working. I build web apps and bots, and I care how they look.</p>
+      <p class="chips"><span>JavaScript</span><span>React</span><span>Node.js</span><span>Go</span><span>Python</span><span>Firebase</span><span>Supabase</span><span>MongoDB</span><span>UI/UX</span><span>Graphic design</span></p>
+    </section>
+
+    <section id="lab" data-note="section#lab · state lives in script.js · nothing is sent to a server">
+      <h2>Don't read about it. Break it.</h2>
+      <p class="lead">A browser simulation of my giveaway anti-cheat bot. Try submitting twice.</p>
+      <div class="bot">
+        <div>
+          <form id="botForm">
+            <label for="wallet">Any made-up wallet address</label>
+            <input id="wallet" value="0xabc123" autocomplete="off" maxlength="42">
+            <div class="row">
+              <button>/submit</button>
+              <button type="button" id="skip">Skip 42 hours</button>
+            </div>
+          </form>
+          <ol class="pipe" id="pipe">
+            <li>Receive command</li><li>Check cooldown</li><li>Store entry</li><li>Alert moderator</li>
+          </ol>
+        </div>
+        <div class="log" id="log" role="log" aria-live="polite">&gt; waiting for /submit</div>
+      </div>
+
+      <h3>Take a poster with you</h3>
+      <p class="lead">Type a word. Code turns it into a poster that is the same every time for that word.</p>
+      <div class="poster">
+        <div>
+          <label for="seed">Your word</label>
+          <input id="seed" value="Emmanuel" maxlength="16">
+          <button type="button" id="save">Download PNG</button>
+        </div>
+        <canvas id="art" width="900" height="1200" aria-label="Generated poster"></canvas>
+      </div>
+    </section>
+
+    <section id="work" data-note="section#work · CSS grid · auto-fit columns, no breakpoints needed">
+      <h2>Things I've made</h2>
+      <div class="grid">
+        <article><h3>GrooveTunes 0.1</h3><p>Music streaming with custom playlists. React, Node.js.</p><a href="https://groove-tunes-v1.vercel.app" target="_blank" rel="noopener">Open</a></article>
+        <article><h3>GrooveTunes Legacy</h3><p>The first music player, with social sharing. React, Node.js.</p><a href="https://groove-tunes.vercel.app/" target="_blank" rel="noopener">Open</a></article>
+        <article><h3>eXquisite</h3><p>Catering service with menu customization and event planning.</p><a href="https://exquisite-v0.vercel.app/" target="_blank" rel="noopener">Open</a></article>
+        <article><h3>Anti-Cheat Bot</h3><p>Telegram giveaway bot with cooldowns and admin tools. Python, Firebase. July 2024.</p><a href="https://github.com/AbaraEmmanuel/anti-cheat.bot" target="_blank" rel="noopener">Source</a></article>
+        <article><h3>Telegram AI Chatbot</h3><p>Telegram connected to Together AI, with polling or Flask webhook. Python. August 2024.</p><a href="https://github.com/AbaraEmmanuel/Telegram-chatbot" target="_blank" rel="noopener">Source</a></article>
+        <article><h3>Satoshi Street Bets</h3><p>Pre-launch landing page for a Solana memecoin.</p><a href="https://satoshistreetbets.vercel.app/" target="_blank" rel="noopener">Open</a></article>
+        <article><h3>AlienPing</h3><p>Website for a Solana meme coin project.</p><a href="https://alienpingnetwork.vercel.app/" target="_blank" rel="noopener">Open</a></article>
+        <article><h3>Normal Humans Web</h3><p>Website for $GABE, a crypto project by Gabriel Hill.</p><a href="https://normalhumansweb.vercel.app/" target="_blank" rel="noopener">Open</a></article>
+      </div>
+      <h3>Where it started</h3>
+      <ul class="origins">
+        <li><b>Dec 2023</b> Terminal to-do list. <a href="https://github.com/AbaraEmmanuel/Python_practice/blob/main/to-do_list.py" target="_blank" rel="noopener">Code</a></li>
+        <li><b>Apr 2024</b> Terminal point-of-sale and inventory system. <a href="https://github.com/AbaraEmmanuel/Python_practice/blob/main/shopbot_sales_manager.py" target="_blank" rel="noopener">Code</a></li>
+      </ul>
+    </section>
+
+    <section id="proof" data-note="section#proof · plain links beat big certificate screenshots">
+      <h2>Receipts</h2>
+      <ul class="origins">
+        <li><a href="https://intranet.alxswe.com/certificates/p9GsLenXB2" target="_blank" rel="noopener">ALX Software Engineering certificate</a></li>
+        <li><a href="https://intranet.alxswe.com/certificates/C8JsyTX93S" target="_blank" rel="noopener">ALX AI Career Essentials</a></li>
+        <li><a href="assets/Transcript-Emmanuel_Abara.pdf" target="_blank">ALX transcript</a></li>
+        <li><a href="assets/Volunteer-letter.pdf" target="_blank">Peer-review recognition at ALX</a></li>
+      </ul>
+    </section>
+
+    <section id="contact" data-note="form#contact · posts to Formspree · native validation">
+      <h2>Send a request</h2>
+      <form action="https://formspree.io/f/mldenwvk" method="POST">
+        <label for="name">Name</label><input id="name" name="name" required>
+        <label for="email">Email</label><input id="email" type="email" name="email" required>
+        <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+        <button>Send</button>
+      </form>
+      <p class="social">
+        <a href="mailto:emmanuelabara265@gmail.com">Email</a>
+        <a href="https://github.com/AbaraEmmanuel">GitHub</a>
+        <a href="https://www.linkedin.com/in/emmanuel-abara-856829267/">LinkedIn</a>
+        <a href="https://x.com/Emmanuel_bytes">X</a>
+        <a href="https://t.me/Emmanuel_bytes">Telegram</a>
+        <a href="https://discord.com/users/1148603489233154059">Discord</a>
+        <a href="https://www.snapchat.com/add/urbanson.tech">Snapchat</a>
       </p>
-      <div class="cta-buttons">
-        <a href="#contact" class="button-3d">Contact Me</a>
-        <a href="assets/Emmanuel_Abara.pdf" target="_blank" class="button-neon">View Resume</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="card-glass">
-    <h2>About Me</h2>
-    <p>Hello! I'm Emmanuel Abara...</p>
-    <ul>
-      <li>Graduated from the ALX Software Engineering Program</li>
-      <li>Skilled in JavaScript, React, Node.js, Python</li>
-      <li>Strong problem-solving mindset through real-world projects</li>
-    </ul>
-    <p>Let's connect and explore how I can contribute to your team's success!</p>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skills-container">
-    <div class="skills-category">
-      <h3>Technical Skills</h3>
-      <ul class="skills-list">
-        <li>React</li><li>Python</li><li>Node.js</li><li>Firebase</li>
-        <li>JavaScript</li><li>HTML & CSS</li><li>UI/UX Design</li><li>API Integration</li>
-      </ul>
-    </div>
-    <div class="skills-category">
-      <h3>Soft Skills</h3>
-      <ul class="skills-list">
-        <li>Leadership</li><li>Adaptability</li><li>Communication</li>
-        <li>Critical Thinking</li><li>Problem Solving</li><li>Time Management</li>
-        <li>Team Collaboration</li><li>Project Management</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Some of My Projects</h2>  <!-- Updated heading -->
-  
-  <!-- GrooveTunes 0.1 (new version) -->
-  <div class="project">
-    <h3>GrooveTunes 0.1</h3>
-    <p>Next-gen music streaming platform with customized playlists (React/Node.js)</p>
-    <a href="https://groove-tunes-v1.vercel.app" class="custom-link" target="_blank">Experience GrooveTunes 0.1 →</a>
-  </div>
-  
-  <!-- Original GrooveTunes -->
-  <div class="project">
-    <h3>GrooveTunes (Legacy)</h3>
-    <p>Full-featured music player with social sharing capabilities (React/Node.js)</p>
-    <a href="https://groove-tunes.vercel.app/" class="custom-link" target="_blank">View GrooveTunes Legacy →</a>
-  </div>
-  
-  <!-- Satoshi Street Bets -->
-  <div class="project">
-    <h3>Satoshi Street Bets</h3>
-    <p>Pre-launch landing page for SatoshiStreetBets — a Solana memecoin project built for degens, driven by community hype and meme culture.</p>
-    <a href="https://satoshistreetbets.vercel.app/" class="custom-link" target="_blank">Trade on Satoshi Street Bets →</a>
-  </div>
-  
-  <!-- Alien Ping Network -->
-  <div class="project">
-    <h3>AlienPing Intergalactic Network</h3>
-    <p>The official website for AlienPing, a Solana-based meme coin project focused on community-driven growth, scam prevention, and real-world crypto adoption.</p>
-    <a href="https://alienpingnetwork.vercel.app/" class="custom-link" target="_blank">Join Alien Ping Network →</a>
-  </div>
-  
-  <!-- Normal Humans Web -->
-  <div class="project">
-    <h3>Normal Humans Web</h3>
-    <p>A website for $GABE, a crypto project by Gabriel Hill promoting real-world skills, transparency, and community rewards.</p>
-    <a href="https://normalhumansweb.vercel.app/" class="custom-link" target="_blank">Visit Normal Humans Web →</a>
-  </div>
-  
-  <!-- eXquisite with revamped tag -->
-  <div class="project">
-    <h3>eXquisite<span class="tag revamped-tag">Revamped</span></h3>
-    <p>Premium catering service with real-time menu customization and event planning</p>
-    <a href="https://exquisite-v0.vercel.app/" class="custom-link" target="_blank">Explore eXquisite →</a>
-  </div>
-  
-  <!-- PrimeBizPro with revamped tag 
-  <div class="project">
-    <h3>PrimeBizPro<span class="tag revamped-tag">Revamped</span></h3>
-    <p>Business productivity suite with virtual assistant integration and workflow automation</p>
-    <a href="https://prime-biz-pro.vercel.app/" class="custom-link" target="_blank">Try PrimeBizPro →</a>
-  </div>-->
-
-  <div class="project">
-  <div class="project-header">
-    <h3>Crypto Giveaway Anti-Cheat Bot</h3>
-    <span class="project-date">July 2024</span>
-  </div>
-  
-  <div class="project-content">
-    <div class="project-description">
-      <p>A sophisticated Telegram bot for managing cryptocurrency giveaways with anti-cheat measures and automated administration.</p>
-      
-      <div class="tech-stack">
-        <span class="tech-pill">Python</span>
-        <span class="tech-pill">Telegram API</span>
-        <span class="tech-pill">Firebase</span>
-        <span class="tech-pill">Crypto</span>
-      </div>
-      
-      <div class="features-grid">
-        <div class="feature-card">
-          <i class="fas fa-user-shield"></i>
-          <h4>User Submission</h4>
-          <ul>
-            <li>/submit wallet_address</li>
-            <li>42-hour cooldown</li>
-            <li>Firebase storage</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-user-cog"></i>
-          <h4>Admin Tools</h4>
-          <ul>
-            <li>/winners command</li>
-            <li>Full winner history</li>
-            <li>Access restricted</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-broom"></i>
-          <h4>Auto-Cleanup</h4>
-          <ul>
-            <li>Daily at 3AM UTC</li>
-            <li>Expires old records</li>
-            <li>DB optimization</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-bell"></i>
-          <h4>Real-Time Alerts</h4>
-          <ul>
-            <li>Moderator notifications</li>
-            <li>Submission details</li>
-            <li>Win tracking</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="project-links">
-        <a href="https://github.com/AbaraEmmanuel/anti-cheat.bot" 
-           target="_blank" 
-           class="github-button">
-          <i class="fab fa-github"></i> View Source
-        </a>
-        <span class="security-note">
-          <i class="fas fa-lock"></i> Note: Displayed credentials are non-functional examples
-        </span>
-      </div>
-    </div>
-    
-    <div class="project-visuals">
-      <div class="database-structure">
-        <h4>Database Structure:</h4>
-        <pre><code>"winners": {
-  "123456789": {
-    "username": "john_doe",
-    "wins": 3,
-    "addresses": ["0xabc...", "0xdef..."],
-    "win_dates": ["2025-07-28", "2025-07-30"],
-    "last_submission": "2025-07-30 14:22:05"
-  }
-}</code></pre>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="project telegram-ai">
-  <div class="project-header">
-    <h3>Telegram AI Chatbot with Together AI</h3>
-    <span class="project-date">August 2024</span>
-  </div>
-  
-  <div class="project-content">
-    <div class="project-description">
-      <p>A sophisticated AI chatbot bridging Telegram with Together AI's Llama-Vision-Free model, featuring dual deployment options.</p>
-      
-      <div class="tech-stack">
-        <span class="tech-pill">Python</span>
-        <span class="tech-pill">Telegram API</span>
-        <span class="tech-pill">Together AI</span>
-        <span class="tech-pill">Flask</span>
-        <span class="tech-pill">LLM</span>
-      </div>
-      
-      <div class="architecture">
-        <h4>System Architecture:</h4>
-        <div class="architecture-diagram">
-          <div class="arch-component user">
-            <i class="fas fa-user"></i>
-            <span>Telegram User</span>
-          </div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-component bot">
-            <i class="fas fa-robot"></i>
-            <span>Python Bot</span>
-          </div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-component ai">
-            <i class="fas fa-brain"></i>
-            <span>Together AI</span>
-          </div>
-          <div class="arch-arrow">↔</div>
-          <div class="arch-component webhook">
-            <i class="fas fa-server"></i>
-            <span>Flask Webhook</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="features-grid">
-        <div class="feature-card">
-          <i class="fas fa-comment-alt"></i>
-          <h4>Core Features</h4>
-          <ul>
-            <li>/start command handler</li>
-            <li>Natural language processing</li>
-            <li>Dynamic AI responses</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-cogs"></i>
-          <h4>AI Integration</h4>
-          <ul>
-            <li>Llama-Vision-Free model</li>
-            <li>Configurable parameters</li>
-            <li>System prompt control</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-network-wired"></i>
-          <h4>Deployment Options</h4>
-          <ul>
-            <li>Polling (default)</li>
-            <li>Flask webhook</li>
-            <li>Cloud-ready</li>
-          </ul>
-        </div>
-        
-        <div class="feature-card">
-          <i class="fas fa-shield-alt"></i>
-          <h4>Security</h4>
-          <ul>
-            <li>Environment variables</li>
-            <li>API key protection</li>
-            <li>Debug logging</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="code-snippet">
-        <h4>Key Configuration:</h4>
-        <pre><code># Together AI Parameters
-MODEL_NAME = "togethercomputer/llama-2-7b-chat"
-TEMPERATURE = 0.7  # Creativity control
-MAX_TOKENS = 256   # Response length limit
-
-# System Prompt
-SYSTEM_PROMPT = "You are a helpful chatbot"</code></pre>
-      </div>
-      
-      <div class="project-links">
-        <a href="https://github.com/AbaraEmmanuel/Telegram-chatbot" 
-           target="_blank" 
-           class="github-button">
-          <i class="fab fa-github"></i> View Source
-        </a>
-        <span class="security-note">
-          <i class="fas fa-key"></i> Secures tokens via .env file
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
-
-  <!-- Add this at the end of your projects section -->
-  <div class="project early-project">
-    <div class="project-header">
-      <h3>Terminal-Based POS & Inventory System</h3>
-      <span class="project-date">April 29, 2024</span>
-    </div>
-    
-    <div class="project-content">
-      <div class="project-description">
-        <p>A robust terminal-based point-of-sale and inventory management system for small businesses featuring:</p>
-        <ul class="features-list">
-          <li>Item listing with categorization</li>
-          <li>Dynamic price tagging</li>
-          <li>Order simulation</li>
-          <li>Receipt generation</li>
-          <li>Error checking and correction</li>
-        </ul>
-        
-        <!-- GitHub Button -->
-        <div class="github-link">
-          <a href="https://github.com/AbaraEmmanuel/Python_practice/blob/main/shopbot_sales_manager.py" 
-            target="_blank" 
-            class="github-button">
-            <i class="fab fa-github"></i> View Source Code
-          </a>
-        </div>
-      </div>
-      
-      <div class="linkedin-embed">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7159171391487934464?compact=1" 
-                height="399" 
-                frameborder="0" 
-                allowfullscreen 
-                title="Embedded LinkedIn post"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <div class="project early-project">
-  <div class="project-header">
-    <h3>Terminal-Based To-Do List Manager</h3>
-    <span class="project-date">December 9, 2023</span>
-  </div>
-  
-  <div class="project-content">
-    <div class="project-description">
-      <p>A Python-based task management system with CLI interface featuring:</p>
-      <ul class="features-list">
-        <li>Human verification system</li>
-        <li>Task creation/deletion</li>
-        <li>Completion tracking</li>
-        <li>Interactive task listing</li>
-        <li>Error handling</li>
-      </ul>
-      
-      <!-- GitHub Button -->
-      <div class="github-link">
-        <a href="https://github.com/AbaraEmmanuel/Python_practice/blob/main/to-do_list.py" 
-           target="_blank" 
-           class="github-button">
-          <i class="fab fa-github"></i> View Source Code
-        </a>
-      </div>
-    </div>
-    
-    <div class="terminal-screenshot">
-      <img src="01.jpeg" alt="To-Do List terminal interface" class="responsive-img">
-      <div class="terminal-prompt">
-        <span class="prompt-user">user</span>
-        <span class="prompt-path">~/Python_practice$</span>
-        <span class="prompt-command">python3 to-do_list.py</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-</section>
-
-<section id="certificates" aria-label="Certificates">
-  <h2>Certificates</h2>
-  <ul>
-    <li><strong>Software Engineering Certificate</strong> - ALX <a href="https://intranet.alxswe.com/certificates/p9GsLenXB2" target="_blank">[View]</a></li>
-    <li><strong>AI Career Essentials (AICE)</strong> - ALX <a href="https://intranet.alxswe.com/certificates/C8JsyTX93S" target="_blank">[View]</a></li>
-  </ul>
-</section>
-
-<section id="transcript">
-  <h2>ALX Transcript</h2>
-  <a href="assets/Transcript-Emmanuel_Abara.pdf" target="_blank">
-    <img src="https://i.imgur.com/B7G4if3.png" alt="Transcript" class="transcript-img" />
-  </a>
-</section>
-
-<section id="volunteer-award">
-  <h2>Recognition for Peer-Review at ALX</h2>
-  <a href="assets/Volunteer-letter.pdf" target="_blank">
-    <img src="https://i.imgur.com/Ud6XLB9.png" alt="Volunteer Peer Reviewer" class="transcript-img" />
-  </a>
-</section>
-
-<footer>
-  <section class="contact-section" id="contact">
-    <h2>Contact Me</h2>
-    <p>I'd love to hear from you! Please fill out the form below.</p>
-    <form action="https://formspree.io/f/mldenwvk" method="POST" class="contact-form">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required />
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required />
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
-      <button type="submit" class="button-neon">Send Message</button>
-    </form>
-    <div class="contact-links">
-      <a href="mailto:emmanuelabara265@gmail.com"><i class="fas fa-envelope"></i></a>
-      <a href="https://github.com/AbaraEmmanuel"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/emmanuel-abara-856829267/"><i class="fab fa-linkedin"></i></a>
-      <a href="https://x.com/Emmanuel_bytes"><i class="fab fa-twitter"></i></a>
-      <a href="https://t.me/Emmanuel_bytes"><i class="fab fa-telegram"></i></a>
-      <a href="https://discord.com/users/1148603489233154059"><i class="fab fa-discord"></i></a>
-      <a href="https://www.snapchat.com/add/urbanson.tech"><i class="fab fa-snapchat"></i></a>
-    </div>
-  </section>
-</footer>
-<button id="scrollToTop" title="Go to top">↑</button>
+    </section>
+  </main>
 </body>
 </html>
-<!-- 
-<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7159171391487934464?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe> -->
