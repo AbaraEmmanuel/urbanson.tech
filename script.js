@@ -18,7 +18,9 @@ $('#xray').addEventListener('click', (e) => {
 
 // Bot simulation: 42-hour cooldown, kept in memory only
 const COOLDOWN = 42;
-let clock = 0, last = null, timers = [];
+let clock = 0, timers = [];
+const lastSubmit = {};      // user -> hour of their last accepted entry
+const usedAddresses = new Map(); // normalized address -> user who used it first
 const steps = [...document.querySelectorAll('#pipe li')];
 const log = (text) => {
   $('#log').textContent += '\n' + text;
@@ -31,15 +33,27 @@ function run(results) {
 }
 $('#botForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  const who = $('#who').value;
   const wallet = $('#wallet').value.trim();
   if (!wallet) return log('! usage: /submit wallet_address');
-  log('> /submit ' + wallet);
-  if (last !== null && clock - last < COOLDOWN) {
-    run(['ok', 'no']);
-    return log(`x blocked: ${COOLDOWN - (clock - last)}h of cooldown left`);
+  log(`> [User ${who}] /submit ${wallet}`);
+  if (!/^0x[0-9a-f]+$/i.test(wallet)) {
+    run(['no']);
+    return log('x blocked: address must start with 0x and use hex characters');
   }
-  last = clock;
-  run(['ok', 'ok', 'ok', 'ok']);
+  const key = wallet.toLowerCase();
+  const last = lastSubmit[who];
+  if (last !== undefined && clock - last < COOLDOWN) {
+    run(['ok', 'no']);
+    return log(`x blocked: User ${who} has ${COOLDOWN - (clock - last)}h of cooldown left`);
+  }
+  if (usedAddresses.has(key)) {
+    run(['ok', 'ok', 'no']);
+    return log(`x blocked: address already used by User ${usedAddresses.get(key)}`);
+  }
+  lastSubmit[who] = clock;
+  usedAddresses.set(key, who);
+  run(['ok', 'ok', 'ok', 'ok', 'ok']);
   log('✓ entry stored\n✓ moderator alerted');
 });
 $('#skip').addEventListener('click', () => {

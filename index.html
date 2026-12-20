@@ -48,6 +48,8 @@
       <div class="bot">
         <div>
           <form id="botForm">
+            <label for="who">Submit as</label>
+            <select id="who"><option value="A">User A</option><option value="B">User B</option></select>
             <label for="wallet">Any made-up wallet address</label>
             <input id="wallet" value="0xabc123" autocomplete="off" maxlength="42">
             <div class="row">
@@ -56,7 +58,7 @@
             </div>
           </form>
           <ol class="pipe" id="pipe">
-            <li>Receive command</li><li>Check cooldown</li><li>Store entry</li><li>Alert moderator</li>
+            <li>Receive command</li><li>Check cooldown</li><li>Check duplicate address</li><li>Store entry</li><li>Alert moderator</li>
           </ol>
         </div>
         <div class="log" id="log" role="log" aria-live="polite">&gt; waiting for /submit</div>
