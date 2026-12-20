@@ -9,7 +9,8 @@ a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--hot);text-
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;gap:1.2rem;align-items:center;padding:.7rem 1rem;background:var(--ink);color:var(--paper);font:13px var(--mono)}
 nav a{text-decoration:none}
-.logo{font-weight:700;margin-right:auto}
+.logo{margin-right:auto;display:flex;align-items:center}
+.logo img{height:30px;width:auto;display:block}
 button{font:700 14px var(--mono);background:var(--hot);color:var(--ink);border:2px solid var(--ink);padding:.7rem 1rem;cursor:pointer}
 nav button{padding:.35rem .6rem;border-color:var(--hot)}
 
@@ -56,7 +57,7 @@ article:hover{background:var(--hot)}
 /* whole-page X-ray */
 body.x{--paper:#0b2a8f;--ink:#cfe0ff;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:32px 32px}
 body.x header{--r:200vmax!important}
-body.x nav{background:#06184f}
+body.x nav{background:#06184f;color:#f2efe6}
 body.x input,body.x textarea{background:#06184f}
 body.x .log{background:#06184f}
 body.x button{color:#14120f}
