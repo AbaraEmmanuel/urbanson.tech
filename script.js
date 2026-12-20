@@ -1,5 +1,16 @@
 const $ = (s) => document.querySelector(s);
 
+// Services: pre-fill the contact form
+document.querySelectorAll('.req').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const type = btn.closest('[data-service]').dataset.service;
+    const msg = $('#message');
+    msg.value = `Hi, I'm interested in a ${type}. Here's what I have in mind:\n\n`;
+    $('#contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { msg.focus({ preventScroll: true }); msg.setSelectionRange(msg.value.length, msg.value.length); }, 500);
+  });
+});
+
 // X-ray lens
 const hero = $('header');
 hero.addEventListener('pointermove', (e) => {
